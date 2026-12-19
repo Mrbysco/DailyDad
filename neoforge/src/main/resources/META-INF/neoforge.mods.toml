@@ -17,6 +17,6 @@ Sometimes he laughs at them
 [[dependencies.dailydad]]
 modId="minecraft"
 type="required"
-versionRange="[26.2.0,)"
+versionRange="[26.3.0,)"
 ordering="NONE"
 side="BOTH"

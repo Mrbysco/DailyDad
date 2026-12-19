@@ -6,6 +6,7 @@ import com.mrbysco.dailydad.commands.FabricDadCommands;
 import com.mrbysco.dailydad.config.JokeConfig;
 import com.mrbysco.dailydad.handler.JokeHandler;
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -14,12 +15,14 @@ import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.commands.Commands.CommandSelection;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
 public class DailyDadFabric implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
 		ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.CLIENT, JokeConfig.clientSpec);
+		ConfigScreenFactoryRegistry.INSTANCE.register(Constants.MOD_ID, ConfigurationScreen::new);
 
 		ScreenEvents.BEFORE_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
 			if (screen instanceof ConnectScreen || screen instanceof LevelLoadingScreen) {

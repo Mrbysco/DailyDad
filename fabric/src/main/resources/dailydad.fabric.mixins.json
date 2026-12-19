@@ -6,12 +6,12 @@
   "mixins": [
   ],
   "client": [
-	"ClientPacketListenerMixin"
+    "ClientPacketListenerMixin"
   ],
   "server": [
   ],
   "injectors": {
-	"defaultRequire": 1
+    "defaultRequire": 1
   }
 }
   
